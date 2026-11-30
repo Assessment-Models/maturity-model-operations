@@ -1,6 +1,7 @@
 # =============================================================================
-# touchpoints.yaml — CR-OM-01 v0.3.0 (model release 3.0.0; criterion remap on
-# top of the v0.2.3 reciprocal peer-mirror links from CR-AM-13)
+# touchpoints.yaml — CR-OM-01 v0.3.1 (peer v3 criterion remaps merged)
+# v0.3.0 remapped ours: ids to the v3 register on top of the v0.2.3 reciprocal
+# peer-mirror links; v0.3.1 records the peers' reciprocal remaps landing.
 # Handshake & Touchpoint Model for dea:maturity-operations
 # Contract: maturity-touchpoint-contract v0.1.0-draft (publication tracked in
 #           technehub-labs/dea-metamodel issue #213; records below are written
@@ -12,9 +13,11 @@
 # reciprocal peer_touchpoint_id/mirrors/reciprocity declarations from 2.1.1
 # are unchanged, and the corrected Autonomous Operations root-cause mapping
 # (OPS-D5-SD2-C05, not C03) carries over, now pointing at the v3 problem-
-# management criterion. Peer mirror records still cite v2 OPS-* ids, so
-# peer_status moves to peer-remap-pending until the reciprocity wave lands
-# in each peer repository.
+# management criterion. The reciprocity wave has landed: all six peer
+# mirrors re-pointed theirs: ids to the v3 register (AO 0.1.3-draft #17;
+# services-delivery 0.1.2 #10; technology 0.1.2 #10; digital-transformation
+# 0.1.2-draft #18; dt-operationalized 0.1.2-draft #11; modernization
+# 0.1.2-draft #11) — peer statuses updated accordingly.
 #
 # Specialization rule (CR-OM-01 §5): this model is the parent operational
 # assessment — it assesses whether specialized execution (notably autonomous
@@ -26,7 +29,7 @@
 # =============================================================================
 id: dea:touchpoints-operations-v1
 repo_id: maturity-model-operations
-version: 0.3.0
+version: 0.3.1
 status: draft
 metamodel_version: 1.0.0
 description: >-
@@ -112,7 +115,7 @@ touchpoints:
     peer_touchpoint_id: tp-autonomous-operations-x-operations
     mirrors: tp-autonomous-operations-x-operations
     reciprocity: mirrors-tp-autonomous-operations-x-operations
-    peer_status: peer-remap-pending   # peer mirror still cites v2 OPS-* ids
+    peer_status: mirror-merged-tag-pending   # peer remap merged (AO #17); peer touchpoints tag pending
 
   # --- Services Delivery -----------------------------------------------------
   - id: tp-ops-x-services-delivery
@@ -146,7 +149,7 @@ touchpoints:
         theirs: DLV-D4-SD2-C03
         note: peer derives delivery predictability from this
     reciprocity: mirrors-tp-services-delivery-x-operations
-    peer_status: peer-remap-pending   # peer release merged; mirror needs v3 ids
+    peer_status: mirror-merged-tag-pending   # peer remap merged; peer touchpoints tag pending
 
   # --- Technology ------------------------------------------------------------
   - id: tp-ops-x-technology
@@ -175,7 +178,7 @@ touchpoints:
           platform-capability scores once the peer tags v1.1.0; assess only
           tool-use effectiveness here.
     reciprocity: mirrors-tp-technology-x-operations
-    peer_status: peer-remap-pending   # peer release merged; mirror needs v3 ids
+    peer_status: mirror-merged-tag-pending   # peer remap merged; peer touchpoints tag pending
 
   # --- Digital Transformation (composite) --------------------------------------
   - id: tp-ops-x-digital-transformation
@@ -202,7 +205,7 @@ touchpoints:
           strategy dimension and resolved to component criterion IDs at the
           reciprocity merge.
     reciprocity: mirrors-tp-digital-transformation-x-operations
-    peer_status: peer-remap-pending
+    peer_status: mirror-merged-tag-pending
 
   # --- Digital Transformation Operationalized ----------------------------------
   - id: tp-ops-x-dt-operationalized
@@ -244,7 +247,7 @@ touchpoints:
           DORA/flow telemetry shared; internal flow assessed here, customer-
           visible delivery outcomes assessed by services-delivery.
     reciprocity: mirrors-tp-digital-transformation-operationalized-x-operations
-    peer_status: peer-remap-pending
+    peer_status: mirror-merged-tag-pending
 
   # --- Modernization ----------------------------------------------------------
   - id: tp-ops-x-modernization
@@ -276,4 +279,4 @@ touchpoints:
       id: operations-modernization
       reference: v1.0.0
     reciprocity: mirrors-tp-modernization-x-operations
-    peer_status: peer-remap-pending
+    peer_status: mirror-merged-tag-pending
